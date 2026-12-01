@@ -12,6 +12,14 @@
         <button class="btn" data-testid="export" type="button" @click="exportRows">
           导出{{ meta.name }}清单
         </button>
+        <RouterLink
+          v-if="meta.key === 'illegal_clue'"
+          class="btn"
+          data-testid="open-evidence"
+          to="/evidence"
+        >
+          证据办理包
+        </RouterLink>
       </div>
     </header>
 
@@ -50,6 +58,18 @@
           <td v-for="column in meta.fields" :key="column">{{ row[column] ?? '—' }}</td>
           <td>{{ row.status }}</td>
           <td class="row-actions">
+            <template v-if="meta.key === 'illegal_clue'">
+              <RouterLink
+                class="link"
+                :data-testid="`detail-${row.id}`"
+                :to="`/illegal_clue/${row.id}`"
+              >
+                证据与移交
+              </RouterLink>
+              <span v-if="row.证据办理包" class="package-tag">
+                {{ row.证据办理包 }}·{{ row.办理包状态 }}
+              </span>
+            </template>
             <button
               v-for="action in meta.actions"
               :key="action"
@@ -65,8 +85,7 @@
         <tr v-if="!rows.length">
           <td :colspan="meta.fields.length + 2" class="empty-state">
             暂无{{ meta.name }}数据，可先登记{{ meta.entity }}
-          </td>
-        </tr>
+          </td>        </tr>
       </tbody>
     </table>
 
